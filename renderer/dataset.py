@@ -135,12 +135,13 @@ class TFDataset(Dataset):
             lmd_root = parent / f"{name}_lmd"
 
         clip_dirs = sorted([p for p in video_root.iterdir() if p.is_dir()])
-        
-        # Simple split strategy
+
+        # 90/10 train/val split — works for any dataset size
+        split_idx = max(1, int(len(clip_dirs) * 0.9))
         if self.split == 'train':
-            clip_dirs = clip_dirs[:500] 
+            clip_dirs = clip_dirs[:split_idx]
         else:
-            clip_dirs = clip_dirs[500:] # Or whatever split logic you prefer
+            clip_dirs = clip_dirs[split_idx:]
 
         meta_list = []
         for clip_path in tqdm(clip_dirs, desc=f'Processing {self.root_path.name}'):

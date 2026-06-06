@@ -148,8 +148,8 @@ class IMFSystem(pl.LightningModule):
         return total_g_loss
     
     def validation_step(self, batch, batch_idx):
-        pred = self.gen(batch["image_1"], batch["image_0"])
-        recon = self.gen(batch["image_0"], batch["image_0"])            
+        pred, _ = self.gen(batch["image_1"], batch["image_0"])
+        recon, _ = self.gen(batch["image_0"], batch["image_0"])
 
         pred_l1 = F.l1_loss(pred, batch["image_1"])
         pred_vgg_all, pred_vgg_face = self.criterion_vgg(
